@@ -3,11 +3,11 @@ import { FaGithub, FaArrowUpRightFromSquare } from "react-icons/fa6";
 
 import sbcl from "../../assets/images/projects/sbcl.png";
 import mha from "../../assets/images/projects/mha.png";
-import er from "../../assets/images/projects/er.png";
-import voib from "../../assets/images/projects/voib.png";
+import er from "../../assets/images/projects/expression-atlas.png";
+import voib from "../../assets/images/projects/voib-listening-room.png";
 import foode from "../../assets/images/projects/foode.png";
 import fd from "../../assets/images/projects/fd.png";
-import ik from "../../assets/images/projects/ik.png";
+import ik from "../../assets/images/projects/instakart-live.jpg";
 import fa from "../../assets/images/projects/fa.png";
 
 const projects = [
@@ -16,22 +16,14 @@ const projects = [
     image: ik,
     accent: "from-blue-300 via-sky-200 to-stone-200",
 
-    metric: "AI Cart Builder",
-
+    metric: "Situation-to-cart planning",
+    imageAlt:
+      "InstaKart comparing Fastest, Best Value and Most Complete carts for a shopping situation",
     description:
-      "An AI-powered quick-commerce platform that converts natural language situations into checkout-ready carts. Instead of manually searching products, users can describe needs like guests arriving, fever essentials, hostel snacks, or breakfast planning, and the system interprets urgency, budget, quantity, delivery time, and inventory availability to generate Fastest, Best Value, and Most Complete cart options.",
-
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "AWS",
-      "Amazon Cognito",
-      "AWS Lambda",
-      "Amazon Bedrock",
-    ],
-
+      "A situation-aware shopping platform that turns everyday needs into inventory-backed carts. Compare Fastest, Best Value and Most Complete options, then save a cart, place a prototype order and track it. Groq-assisted planning includes a built-in fallback; Supabase powers accounts, private shopping data and role-protected inventory administration.",
+    technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Groq"],
     github: "https://github.com/nilaysrivastava/InstaKart",
-    demo: "https://main.dcvcdyghn1yjx.amplifyapp.com/",
+    demo: "https://instakart-nilay.onrender.com",
   },
   {
     title: "FinAssist AI",
@@ -81,35 +73,37 @@ const projects = [
   },
 
   {
-    title: "Emotion Recognition",
+    title: "Expression Atlas",
     image: er,
     accent: "from-blue-300 via-blue-300 to-stone-200",
-
-    metric: "81% Accuracy",
-
+    metric: "83.6% · FERPlus test",
+    imageAlt:
+      "Expression Atlas detecting a face and displaying all seven expression scores in its live experiment console",
     description:
-      "A real-time facial emotion recognition system that identifies and classifies human expressions across seven emotional categories from live video streams. The system employs Convolutional Neural Networks, OpenCV, and computer vision techniques to enable accurate and low-latency emotion detection.",
-
-    technologies: ["CNN", "OpenCV", "PyTorch", "Computer Vision"],
-
+      "An interactive facial-expression lab built around my own residual CNN, trained from scratch on FERPlus crowd annotations. Analyze portraits or opt-in webcam frames, inspect seven-class scores and export observations. A duplicate-audited pipeline achieved 83.6% on eligible held-out FERPlus images (macro F1: 0.701), with per-class weaknesses and original-label results published alongside the benchmark.",
+    technologies: [
+      "TensorFlow",
+      "ONNX Runtime",
+      "FastAPI",
+      "OpenCV",
+      "FERPlus",
+    ],
     github: "https://github.com/nilaysrivastava/OpenCV-EmotionRecognition",
-    demo: "https://github.com/nilaysrivastava/OpenCV-EmotionRecognition",
+    demo: "https://expression-atlas-nilay.onrender.com",
   },
 
   {
     title: "Voib",
     image: voib,
     accent: "from-sky-200 via-blue-300 to-sky-100",
-
-    metric: "Music Streaming",
-
+    metric: "Independent listening room",
+    imageAlt:
+      "Voib's editorial record collection with original instrumentals and a persistent bottom audio player",
     description:
-      "Cloud-native music streaming platform featuring secure authentication, user-managed uploads, premium subscriptions, and scalable content delivery.",
-
-    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Supabase"],
-
+      "An independent listening room with a paper-and-brass visual identity. Ten original instrumentals play directly through a persistent audio player, while 32 official YouTube recordings are organized by genre, artist and composer. Includes saved records, licensed audio uploads, secure accounts, scoped demo administration and Stripe test-mode subscriptions.",
+    technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe"],
     github: "https://github.com/nilaysrivastava/Nextjs-voib",
-    demo: "https://github.com/nilaysrivastava/Nextjs-voib",
+    demo: "https://voib-nilay.onrender.com",
   },
 
   {
@@ -354,7 +348,9 @@ const Projects = () => {
                   >
                     <img
                       src={project.image}
-                      alt={project.title}
+                      alt={project.imageAlt || project.title}
+                      loading="lazy"
+                      decoding="async"
                       className="
                         h-full
                         w-full
@@ -527,7 +523,11 @@ const Projects = () => {
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-cursor-hint="view demo"
+                    data-cursor-hint={
+                      project.demo === project.github
+                        ? "view project details"
+                        : "open live demo"
+                    }
                     className="
                       group/action
                       flex
@@ -547,7 +547,9 @@ const Projects = () => {
                       hover:text-blue-300
                     "
                   >
-                    Demo
+                    {project.demo === project.github
+                      ? "Project details"
+                      : "Live demo"}
                     <FaArrowUpRightFromSquare
                       className="
                         transition-transform
