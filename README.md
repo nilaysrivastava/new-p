@@ -1,6 +1,8 @@
 # Nilay Srivastava — Portfolio
 
-[View the portfolio](https://new-p-jade.vercel.app)
+[View the portfolio](https://nilay-srivastava.vercel.app)
+
+The previous `new-p-jade.vercel.app` address redirects to this URL.
 
 A React and Vite portfolio featuring work in machine learning, computer vision and full-stack development.
 
