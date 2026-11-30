@@ -9,8 +9,34 @@ import foode from "../../assets/images/projects/foode.png";
 import fd from "../../assets/images/projects/fd.png";
 import ik from "../../assets/images/projects/instakart-live.jpg";
 import fa from "../../assets/images/projects/fa.png";
+import ledgergym from "../../assets/images/projects/ledgergym.jpg";
 
 const projects = [
+  {
+    title: "LedgerGym",
+    image: ledgergym,
+    accent: "from-blue-300 via-sky-200 to-stone-200",
+    metric: "RL environment · verifier",
+    imageAlt:
+      "LedgerGym landing page showing a ledger cube, a lost response and a verifier card confirming the effect",
+    description:
+      "A Gymnasium-compatible RL environment for tool-using agents. The agent reconciles refunds on a small SQLite ledger while the environment injects the faults real systems have: competing writes, lost acknowledgements, stale reads and delayed settlement. Reward comes from ten checks on the final state rather than the agent's own report, so a confident but wrong finish still scores -1.",
+    highlights: [
+      "Verifier rejected 1,000/1,000 invalid states and accepted 180/180 valid ones; a totals-only grader would have passed 540 bad states",
+      "GPT-OSS 20B and 120B trials over native tool calling surfaced a stale-amount over-refund the API accepted",
+      "50 tests, exact replay of 158 recorded tool calls, and 4,200 scripted rollouts regenerated in CI",
+    ],
+    technologies: [
+      "Gymnasium",
+      "Python",
+      "SQLite",
+      "Reward Design",
+      "Verifiers",
+      "Tool-Calling LLMs",
+    ],
+    github: "https://github.com/nilaysrivastava/LedgerGym",
+    demo: "https://nilaysrivastava.github.io/LedgerGym/",
+  },
   {
     title: "InstaKart",
     image: ik,
@@ -141,12 +167,15 @@ const projects = [
 ];
 
 const projectMicroStatus = [
+  "reward: grounded in state",
   "status: shipped",
   "edge cases: acknowledged",
   "iteration: ongoing",
   "details: intentional",
   "complexity: contained",
   "status: operational",
+  "tools: guarded",
+  "parity: verified",
 ];
 
 const Projects = () => {
@@ -428,6 +457,41 @@ const Projects = () => {
                   >
                     {project.description}
                   </p>
+
+                  {project.highlights && (
+                    <ul
+                      className="
+                        mt-5
+                        max-w-2xl
+                        space-y-2
+                      "
+                    >
+                      {project.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="
+                            flex
+                            gap-3
+                            text-[13px]
+                            leading-6
+                            text-slate-400
+                          "
+                        >
+                          <span
+                            className="
+                              mt-[10px]
+                              h-1
+                              w-1
+                              shrink-0
+                              rotate-45
+                              bg-blue-300/70
+                            "
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
                   <div
                     className="
