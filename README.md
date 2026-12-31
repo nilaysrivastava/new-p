@@ -10,6 +10,8 @@ A React and Vite portfolio featuring work in machine learning, computer vision a
 
 | Project | Live app | Highlights |
 | --- | --- | --- |
+| OpsPilot | https://opspilot-jade.vercel.app | Support-ops agent over MCP, approval-gated tools, LoRA intent router and held-out evaluation |
+| TrustGraph Review | https://main.ddjyqasxhf3qa.amplifyapp.com | Fraud-ring detection with a graph neural network, human decisions and a serverless AWS backend |
 | InstaKart | https://instakart-nilay.onrender.com | Situation-aware carts, Groq with a built-in fallback, Supabase accounts and inventory administration |
 | Expression Atlas | https://expression-atlas-nilay.onrender.com | Own scratch-trained residual CNN, FERPlus evaluation, portrait and webcam analysis |
 | Voib | https://voib-nilay.onrender.com | Original instrumentals, persistent player, official YouTube collection and Stripe test subscriptions |
@@ -26,4 +28,4 @@ npm run dev
 npm run build
 ```
 
-The Vercel project is connected to this repository's `main` branch. The three Render-hosted demos may take about a minute to wake after inactivity.
+The Vercel project is connected to this repository's `main` branch. The three Render-hosted demos and OpsPilot's Render-hosted API may take about a minute to wake after inactivity.

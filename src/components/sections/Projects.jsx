@@ -10,6 +10,8 @@ import fd from "../../assets/images/projects/fd.png";
 import ik from "../../assets/images/projects/instakart-live.jpg";
 import fa from "../../assets/images/projects/fa.png";
 import ledgergym from "../../assets/images/projects/ledgergym.jpg";
+import opspilot from "../../assets/images/projects/opspilot.jpg";
+import trustgraph from "../../assets/images/projects/trustgraph.jpg";
 
 const projects = [
   {
@@ -36,6 +38,56 @@ const projects = [
     ],
     github: "https://github.com/nilaysrivastava/LedgerGym",
     demo: "https://nilaysrivastava.github.io/LedgerGym/",
+  },
+  {
+    title: "OpsPilot",
+    image: opspilot,
+    accent: "from-sky-200 via-blue-300 to-slate-200",
+    metric: "MCP agent · human approval",
+    imageAlt:
+      "OpsPilot landing page with a preview of the agent reading a ticket, drafting a reply and waiting for approval to send it",
+    description:
+      "A human-in-the-loop AI agent for support operations. Describe a task in plain language and the agent plans the tool calls, runs the read-only ones through a Model Context Protocol server, and queues anything that changes data for approval in a Next.js dashboard. An evaluation harness compares rules, TF-IDF, zero-shot and LoRA-fine-tuned MiniLM, and local Qwen2.5 planners on synthetic support tasks.",
+    highlights: [
+      "LoRA fine-tune of 76,423 parameters (0.34%) raised intent-routing accuracy from 69.9% to 97.1% on 312 held-out synthetic examples",
+      "On 62 agent tasks written after a code freeze, TF-IDF still beat LoRA (93.5% vs 90.3%); a probe traced the gap to a ticket-ID shortcut in the training data",
+      "0 unapproved side effects in every planner configuration tested",
+    ],
+    technologies: [
+      "MCP",
+      "FastAPI",
+      "Next.js",
+      "TypeScript",
+      "LoRA",
+      "Agent Evaluation",
+    ],
+    github: "https://github.com/nilaysrivastava/opspilot",
+    demo: "https://opspilot-jade.vercel.app",
+  },
+  {
+    title: "TrustGraph Review",
+    image: trustgraph,
+    accent: "from-blue-300 via-sky-200 to-stone-200",
+    metric: "Graph ML · AWS serverless",
+    imageAlt:
+      "TrustGraph Review landing page with the headline Investigate the structure between ordinary events and a human review required card",
+    description:
+      "Finds groups of payment accounts that may be working together, explains why, and leaves the decision to a person. Identifiers become keyed tokens, accounts are linked through what they share, and a relational GraphSAGE model with a novelty detector opens one evidence-backed case per ring. It runs serverless on AWS as a public demo with fictional payments, and every decision stays in an audit trail.",
+    highlights: [
+      "Found 81% of fraud rings across 80 synthetic test worlds while pulling 1.7% of honest accounts into a case",
+      "A separate XGBoost benchmark on 590,540 real card payments (IEEE-CIS) reached 0.69 PR-AUC, where chance is about 0.03, on later weeks",
+      "Repeat-safe event handling and transactional decisions, backed by 182 Python, 20 frontend and 21 browser tests",
+    ],
+    technologies: [
+      "PyTorch",
+      "GraphSAGE",
+      "AWS Lambda",
+      "Step Functions",
+      "DynamoDB",
+      "Next.js",
+    ],
+    github: "https://github.com/nilaysrivastava/trustgraph-review-aws",
+    demo: "https://main.ddjyqasxhf3qa.amplifyapp.com",
   },
   {
     title: "InstaKart",
@@ -168,6 +220,8 @@ const projects = [
 
 const projectMicroStatus = [
   "reward: grounded in state",
+  "side effects: approved first",
+  "decision: left to a person",
   "status: shipped",
   "edge cases: acknowledged",
   "iteration: ongoing",
